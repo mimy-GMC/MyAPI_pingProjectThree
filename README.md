@@ -23,23 +23,23 @@
 
 ## Démarrer l'application
 
-1. **Construire les images**:
+1. **Construire les images**:  
 docker compose build
 
-2. **Lancer les services**:
+2. **Lancer les services**:  
 docker compose up -d
 
-3. **Vérifier l'état** :
+3. **Vérifier l'état** :  
 docker compose ps
 
 ## Tester le load balancing
 
-1. **Envoyer des requêtes**:
+1. **Envoyer des requêtes**:  
 curl http://localhost:8080/ping
-```Répéter plusieurs fois```
+```Répéter plusieurs fois```  
 
 2. **Observer les logs:**
-docker compose logs api
+docker compose logs api  
 
 ## Commandes utiles
 
@@ -49,37 +49,32 @@ docker compose logs api
 **docker stats:**	Voir l'utilisation des ressources
 
 ## Configuration clé
-
-    Nginx : Équilibrage de charge round-robin par défaut
-
-    API : Chaque instance loggue son hostname
-
-    Réseau : Isolation via un réseau Docker dédié
+Nginx : Équilibrage de charge round-robin par défaut  
+API : Chaque instance loggue son hostname  
+Réseau : Isolation via un réseau Docker dédié  
 
 ## Structure du projet
-WIK-DPS-TP03/
-├── src/
-│   └── index.ts               # Point d'entrée de l'application
-├── count.c                    # Fichier source pour le bonus (0-10000)
-├── dist/index.js                     # Dossier de build (généré automatique)
-├── Dockerfile                 # Build single-stage
-├── Dockerfile.multistage      # Build multi-stage
-├── Dockerfile.bonus           # Build ultra-léger
-├── docker-compose.yml         # Configuration pour ├── docker-compose-bonus.yml 
-Docker Compose
+myAPI_pingProjectThree/  
+├── src/  
+│   └── index.ts               # Point d'entrée de l'application  
+├── count.c                    # Fichier source pour le bonus (0-10000)  
+├── dist/index.js                     # Dossier de build (généré automatique)  
+├── Dockerfile                 # Build single-stage  
+├── Dockerfile.multistage      # Build multi-stage  
+├── Dockerfile.bonus           # Build ultra-léger  
+├── docker-compose.yml         # Configuration pour Docker Compose  
+├── docker-compose-bonus.yml   
 ├── .dockerignore              
-├── .env                       # Variables d'environnement
-├── .gitignore
-├── eslint.config.mjs          # Configuration ESLint
-├── nginx.conf                 # Configuration du reverse proxy
-├── wp-nginx-bonus.conf        # Configuration du reverse proxy pour exo bonus
-├── package-lock.json         
-├── package.json               # Configuration du projet
-├── tsconfig.json              # Configuration TypeScript
-├── README.md  
-└── README2.md                 # Documentation
+├── .env                       # Variables d'environnement  
+├── .gitignore  
+├── eslint.config.mjs          # Configuration ESLint  
+├── nginx.conf                 # Configuration du reverse proxy  
+├── wp-nginx-bonus.conf        # Configuration du reverse proxy pour exo bonus  
+├── package-lock.json          
+├── package.json               # Configuration du projet  
+├── tsconfig.json              # Configuration TypeScript   
+└── README.md                 # Documentation  
 
-## Bonus : WordPress 3-tiers
-
-Pour déployer l'architecture bonus :
+## Bonus : WordPress 3-tiers  
+Pour déployer l'architecture bonus :  
 docker compose -f docker-compose-bonus.yml up -d
