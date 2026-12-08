@@ -52,7 +52,7 @@ API : Chaque instance loggue son hostname
 Réseau : Isolation via un réseau Docker dédié  
 
 ## Structure du projet
-myAPI_pingProjectThree/  
+MyAPI_pingProjectThree/  
 ├── src/  
 │   └── index.ts               # Point d'entrée de l'application  
 ├── count.c                    # Fichier source pour le bonus (0-10000)  
